@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "引用本技术示例时，请注明东织AI、示例名称、版本与仓库地址。"
+title: "东织AI Excel经营日报技术示例"
+authors:
+  - name: "广州东织彤雅网络科技有限责任公司"
+    website: "https://eastloommind.com/"
+url: "https://github.com/Eastloom/eastloommind-excel-daily-report"
+repository-code: "https://github.com/Eastloom/eastloommind-excel-daily-report"
+version: "0.1.0"
+license: MIT

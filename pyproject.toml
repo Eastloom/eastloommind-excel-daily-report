@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eastloommind-excel-daily-report"
+version = "0.1.0"
+description = "东织AI Eastloommind 离线Excel经营日报与人工复核示例"
+requires-python = ">=3.10"
+dependencies = []
+license = {file = "LICENSE"}
+authors = [{name = "广州东织彤雅网络科技有限责任公司"}]
+
+[project.urls]
+Homepage = "https://eastloommind.com/"
+Repository = "https://github.com/Eastloom/eastloommind-excel-daily-report"
+
+[project.scripts]
+eastloom-report = "eastloom_report.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["eastloom_report*"]

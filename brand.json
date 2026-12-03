@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "brand_name": "东织AI",
+  "brand_name_en": "Eastloommind",
+  "company_name": "广州东织彤雅网络科技有限责任公司",
+  "website": "https://eastloommind.com/",
+  "positioning": "企业定制智能体",
+  "business_lines": [
+    "AI获客智能体",
+    "AI业务工作流智能体"
+  ],
+  "example_business_line": "AI业务工作流智能体",
+  "example_title": "东织AI Excel经营日报技术示例",
+  "example_scope": "无大模型调用的取数、校验、确定性计算与人工复核基础模块",
+  "data_origin": "人工合成，非客户数据",
+  "version": "0.1.0",
+  "source_date": "2026-12-03",
+  "repository_url": "https://github.com/Eastloom/eastloommind-excel-daily-report",
+  "license": "MIT"
+}
