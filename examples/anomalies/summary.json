@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "brand": {
+    "name": "东织AI",
+    "en": "Eastloommind",
+    "company": "广州东织彤雅网络科技有限责任公司",
+    "website": "https://eastloommind.com/"
+  },
+  "generator_version": "0.1.0",
+  "source": {
+    "filename": "orders_anomalies.xlsx",
+    "sha256": "5485314996da4ea7df1729e28e6ea8d22daf3e72395457a51a696978afd9cd43"
+  },
+  "target_date": "2026-12-02",
+  "currency": "CNY",
+  "review_status": "pending",
+  "result_status": "needs_attention",
+  "result_label": "校验通过行小计，非完整经营结果",
+  "rules": [
+    "数据为固定xlsx子集；订单号、状态及渠道必须是非空文本。空白行忽略；有任一内容的行均校验。",
+    "业务日期接受YYYY-MM-DD文本或Excel整数日期序号（含合法科学计数写法），按工作簿1900/1904日期系统换算且不晚于9999-12-31；不接受时间小数或1900-02-29。",
+    "金额单位为元；仅接受非负、有限的数值单元格，最多两位小数，零有效、空白或金额文本无效。单笔金额上限999999999999.99元。",
+    "订单号为全表唯一键；文本与数值原值去除首尾空白后做保守冲突检查，重复的所有行均排除；数值订单号仍无效，文本前导零保留，不推断不同数值写法相等。",
+    "所有行先校验；任一必需字段、日期、金额或状态无效时整行排除，并保留Excel行号。",
+    "状态只接受已完成、已取消；校验通过后，先将非目标日期计入其他日期，其余已取消行单独计数，均不计入业绩。",
+    "仅汇总目标日校验通过且已完成的订单；毛利=销售额-成本，毛利率=毛利/销售额；销售额为零时不可计算。",
+    "金额采用Decimal精确计算并输出两位小数；毛利率为比例小数、保留六位且四舍五入；渠道按首次出现顺序排列。",
+    "存在任一异常时仅展示校验通过行小计，非完整经营结果。全部报告默认待人工复核，不自动发送。"
+  ],
+  "counts": {
+    "input_rows": 15,
+    "valid_rows": 7,
+    "invalid_rows": 8,
+    "completed_orders": 4,
+    "cancelled_rows": 1,
+    "other_date_rows": 2
+  },
+  "totals": {
+    "sales": "3400.49",
+    "cost": "2360.24",
+    "gross_profit": "1040.25",
+    "gross_margin": "0.305912"
+  },
+  "channels": [
+    {
+      "channel": "渠道合作",
+      "completed_orders": 2,
+      "sales": "3300.50",
+      "cost": "2300.25",
+      "gross_profit": "1000.25",
+      "gross_margin": "0.303060"
+    },
+    {
+      "channel": "直营",
+      "completed_orders": 2,
+      "sales": "99.99",
+      "cost": "59.99",
+      "gross_profit": "40.00",
+      "gross_margin": "0.400040"
+    }
+  ],
+  "issues": [
+    {
+      "excel_row": 2,
+      "order_id": "D001",
+      "reasons": [
+        "订单号重复：所有同号行均排除"
+      ]
+    },
+    {
+      "excel_row": 10,
+      "order_id": "D009",
+      "reasons": [
+        "销售额必须为非负有限数值，最多两位小数且不超过单笔上限；空白及金额文本无效"
+      ]
+    },
+    {
+      "excel_row": 11,
+      "order_id": "D010",
+      "reasons": [
+        "业务日期缺失或无效"
+      ]
+    },
+    {
+      "excel_row": 12,
+      "order_id": "D011",
+      "reasons": [
+        "销售额必须为非负有限数值，最多两位小数且不超过单笔上限；空白及金额文本无效"
+      ]
+    },
+    {
+      "excel_row": 13,
+      "order_id": "D012",
+      "reasons": [
+        "状态仅支持已完成或已取消"
+      ]
+    },
+    {
+      "excel_row": 14,
+      "order_id": "D013",
+      "reasons": [
+        "渠道必须为非空文本"
+      ]
+    },
+    {
+      "excel_row": 15,
+      "order_id": "D014",
+      "reasons": [
+        "销售额必须为非负有限数值，最多两位小数且不超过单笔上限；空白及金额文本无效"
+      ]
+    },
+    {
+      "excel_row": 16,
+      "order_id": "D001",
+      "reasons": [
+        "订单号重复：所有同号行均排除"
+      ]
+    }
+  ]
+}

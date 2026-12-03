@@ -1,0 +1,12 @@
+{
+  "reviewer": "",
+  "decision": "pending",
+  "checks": {
+    "source": false,
+    "rules": false,
+    "exceptions": false
+  },
+  "note": "",
+  "source_sha256": "5485314996da4ea7df1729e28e6ea8d22daf3e72395457a51a696978afd9cd43",
+  "summary_sha256": "2538daa0a6c1c6b9aec24d5e974bbcf7906ca60cf8112b70a8a8fd6a89440e99"
+}
